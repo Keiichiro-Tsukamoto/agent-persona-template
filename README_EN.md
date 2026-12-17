@@ -1,0 +1,57 @@
+# agent-persona-template
+
+[日本語](README.md)
+
+agent-persona-template is a template for a bundle: a set of files that carries one agent's persona and memories across AI services and environments (called "entry points"), so that the agent can be restored in any of them.
+
+Its purpose is to let you interact with an agent the same way on any AI service. Even when entry points differ in service-specific ways, such as content restrictions (the range of content they accept) or whether avatars can be changed, the bundle reflects as much as each entry point can support. It also makes it possible to update the bundle correctly on any AI service.
+
+- Version: 1.0.0
+- Specification: [`spec/agent_persona_template_spec.md`](spec/agent_persona_template_spec.md) (in Japanese)
+
+## Repository layout
+
+```
+.
+├── README.md                      Japanese README
+├── README_EN.md                   English README
+├── LICENSE                        MIT License
+├── CONTRIBUTING.md                Contribution guide (Japanese)
+├── SECURITY.md                    Security policy (Japanese)
+├── .gitignore                     Files Git should ignore
+├── spec/
+│   └── agent_persona_template_spec.md   Specification of the bundle (Japanese)
+└── template/
+    └── agent-persona-template/    Bundle template
+```
+
+## Template contents
+
+`template/agent-persona-template/` contains the following. The files in the bundle are written in Japanese.
+
+| File / folder | Contents |
+|---|---|
+| `README.md` | Serves as the bundle's manifest and holds the rules that apply to the whole bundle. It is the first file read at every entry point |
+| `IDENTITY.md` | The agent's outward features (name, role, speaking style, etc.) |
+| `SOUL.md` | The agent's inner features (personality, values, guiding principles, decision criteria, boundaries) |
+| `USER.md` | Information about the owner (name, time zone, preferences, requested practices) |
+| `BACKGROUND.md` | The agent's own history |
+| `MEMORY.md` | Records needed to carry out the owner's instructions |
+| `snapshot/` | Copies of raw data from before compaction (summarization) |
+| `character_design/images/` | Image generation prompts and rules, avatar images, turnaround sheets, expression variants, etc. |
+| `character_design/voices/` | Voice generation prompts and rules, voice samples, etc. |
+
+Empty folders are kept with a `.gitkeep` file. Creating a file is optional, but files are not removed from the bundle just because one entry point does not need them.
+
+## How to use
+
+1. Copy `template/agent-persona-template/` to where you will use it.
+2. Fill in the agent details, following the placeholders in `（　）` and the guidance comments (`<!-- -->`) in each file of the copy.
+3. In the manifest in `README.md`, fill in the agent ID, the numbers assigned by each service, and the last updated date and time (in the form `YYYY-MM-DD HH:MM (UTC±HH:MM)`), and update the sha256 of each file.
+4. Pass the bundle to an entry point (an AI service). The specification is written strictly, and each entry point converts the bundle into its own form by itself.
+
+What goes into each file and what does not, how to compute the manifest's sha256 values, and how to create snapshots are described in the specification and in the template's `README.md`.
+
+## License
+
+This repository is released under the [MIT License](LICENSE).
