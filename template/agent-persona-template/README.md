@@ -15,7 +15,7 @@
 | README.md | （README.md 自身を除く） |
 | IDENTITY.md | a8919f4ecd4ad1dfeede8effd83386850119d4d0cd39643e4af54210915972d4 |
 | SOUL.md | 96dfaaea732247152772bd7a74378b15ed87e70c137ca0c997c959b48ca16e86 |
-| USER.md | 3385e55171d5de0e3ca568999ade30e0de7bf36c9eb83e5315a2dfa4abb8e6dc |
+| USER.md | 15d4c6de372da9f08a474f681c3aec6a378fbfe8292659c74ff0c1f3d29b3318 |
 | BACKGROUND.md | 281434399c7f9d922a7ac119e23d0e1fca7e4849442148f77acacdaa55803b18 |
 | MEMORY.md | f0ed2b19e4d6e34fd3dd78cc45aa9fd0c54c45e0a98f8060165fb5e58abeb341 |
 | snapshot/ | 1e599a67151d03f2b92bf27b67c75d54f49d401e2b3753129e2c618ecd4aada9 |
@@ -43,12 +43,12 @@
 1. 所有者の最新の明示
 2. SOUL.md
 3. IDENTITY.md
-4. README.md：バンドル全体に効く決まりを書くが、エージェントの中身そのものではないので、SOUL.md と IDENTITY.md の後に置く。
+4. README.md：バンドル全体に効く決まりを書く。
 5. USER.md：所有者の情報・好み・決まりごと。
-6. BACKGROUND.md、MEMORY.md：記録なので、決まりや特徴を書くファイルの後に置く。
-7. snapshot/：生データの写しで、参照するためのものなので、いちばん後に置く。
+6. BACKGROUND.md、MEMORY.md：記録。
+7. snapshot/：生データの写し。
 
-character_design/ は画像や音声の資料で、文章の内容が食い違う対象ではないので、順位には入れない。
+character_design/ は順位に入れない。
 
 ## 入口ごとの変換
 
@@ -56,7 +56,7 @@ character_design/ は画像や音声の資料で、文章の内容が食い違�
 
 ## snapshot とコンパクション
 
-snapshot とコンパクションをいつやるかは、バンドルを渡された各サービスの AI（LLM）側が決める。ただし、相互運用のために、snapshot の作り方は次の手順に固定する。
+snapshot とコンパクションをいつやるかは、バンドルを渡された各サービスの AI（LLM）側が決める。ただし、snapshot の作り方は次の手順に固定する。
 
 snapshot/ には、コンパクション（サマライズ）する前の生データのスナップショットを別に置いておき、必要なら参照できるようにする。生データの写しを置く対象は、BACKGROUND、MEMORY、SOUL、IDENTITY の四つ。
 
@@ -101,4 +101,4 @@ IDENTITY.md にはアバター画像のURLを書くので、画像の実体は�
 
 - 秘密の値（secrets、個人情報など、一般的なセキュリティインシデントに関わるもの。ここに挙げたものは例で、これに限らない）は、バンドルのどこにも置かない。
 - 内容の制限がある入口に対しても、バンドルは一旦すべて渡す。取捨選択は受け取る側が行う。
-- ファイルの作成は必須ではない。ただし、このバンドルは相互運用を前提としているので、ある入口で要らないという理由で、バンドルから要らないファイルを消したりはしない。
+- ファイルの作成は必須ではない。ただし、ある入口で要らないという理由で、バンドルから要らないファイルを消したりはしない。

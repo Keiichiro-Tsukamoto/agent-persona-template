@@ -20,7 +20,7 @@ Semantic Versioning を使い、タグは `vMAJOR.MINOR.PATCH` とします。�
 - MINOR：これまでのバンドルをそのまま読めるまま、項目や決まりを足す変更
 - PATCH：意味を変えない言い回しの修正や誤字の修正
 
-変更履歴は、CHANGELOG のファイルではなく GitHub Release で管理します。GitHub Release を、公開する変更履歴の正本とします。
+変更履歴は、GitHub Release で管理します。GitHub Release を、公開する変更履歴の正本とします。
 
 検証済みの PR が main にマージされたあと、対象のコミットとファイルを照合し、人の承認を得て、注釈付きタグと GitHub Release を公開します。公開済みのタグは付け替えません。
 
