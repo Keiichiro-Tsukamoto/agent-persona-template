@@ -65,6 +65,8 @@ snapshot/ には、コンパクション（サマライズ）する前の生デ�
 - SOUL_RAW-FROM_YYYYMMDD-TO_YYYYMMDD.md
 - IDENTITY_RAW-FROM_YYYYMMDD-TO_YYYYMMDD.md
 
+このほかに、snapshot/ の下に `episodes/` を置いてよい。episodes/ には、コンパクションの対象ではないが、エージェントの振る舞いの見本として残す原文（たとえば、過去のロールプレイの原文と、その一覧を書いた NOTES.md）を、元のファイル名のまま置く。episodes/ の中のファイルは、上の `<NAME>_RAW-FROM_…` の命名と期間の決まりの対象にしない。episodes/ に置いたファイルも、あとから書き換えない。
+
 ### snapshot の作り方の手順
 
 1. コンパクションする前に、対象のファイル（BACKGROUND.md、MEMORY.md、SOUL.md、IDENTITY.md）の中身を、そのまま写して snapshot/ に置く。
