@@ -14,7 +14,7 @@
 
 ## 版の付け方
 
-Semantic Versioning（MAJOR.MINOR.PATCH）で版を付けます。テンプレートの `README.md` の manifest の「仕様の版」の欄には、agent-persona-template の版を書きます。
+Semantic Versioning（MAJOR.MINOR.PATCH）で版を付けます。テンプレートの `README.md` の manifest の「テンプレートの版」の欄には、agent-persona-template の版を書きます。
 
 何を変えたら、どの番号を上げるか。
 
