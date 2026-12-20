@@ -7,7 +7,7 @@ agent-persona-template is a template for a bundle: a set of files that carries o
 Its purpose is to let you interact with an agent the same way on any AI service. Even when AI services and environments differ in service-specific ways, such as content restrictions (the range of content they accept) or whether avatars can be changed, the bundle reflects as much as each of them can support. It also makes it possible to update the bundle correctly on any AI service.
 
 - Version: 1.0.0
-- Specification: [`spec/agent_persona_template_spec.md`](spec/agent_persona_template_spec.md) (in Japanese)
+- Single source of truth: [`template/agent-persona-template/`](template/agent-persona-template/), including its `README.md` (in Japanese). There is no separate file that defines the rules. How versions are assigned is described in [`CONTRIBUTING.md`](CONTRIBUTING.md) (in Japanese).
 
 ## Repository layout
 
@@ -19,10 +19,8 @@ Its purpose is to let you interact with an agent the same way on any AI service.
 ├── CONTRIBUTING.md                Contribution guide (Japanese)
 ├── SECURITY.md                    Security policy (Japanese)
 ├── .gitignore                     Files Git should ignore
-├── spec/
-│   └── agent_persona_template_spec.md   Specification of the bundle (Japanese)
 └── template/
-    └── agent-persona-template/    Bundle template
+    └── agent-persona-template/    Bundle template (the single source of truth)
 ```
 
 ## Template contents
@@ -47,10 +45,10 @@ Empty folders are kept with a `.gitkeep` file. Creating a file is optional, but 
 
 1. Copy `template/agent-persona-template/` to where you will use it.
 2. Fill in the agent details, following the placeholders in `（　）` and the guidance comments (`<!-- -->`) in each file of the copy.
-3. In the manifest in `README.md`, fill in the agent ID, the numbers assigned by each service, and the last updated date and time (in the form `YYYY-MM-DD HH:MM (UTC±HH:MM)`), and update the sha256 of each file.
-4. Pass the bundle to an AI service or environment. The specification is written strictly, and each AI service or environment converts the bundle into its own form by itself.
+3. In the manifest in `README.md`, fill in the agent ID and the last updated date and time (in the form `YYYY-MM-DD HH:MM (UTC±HH:MM)`), and update the sha256 of each file.
+4. Pass the bundle to an AI service or environment. The rules in the template are written strictly, and each AI service or environment converts the bundle into its own form by itself.
 
-What goes into each file and what does not, how to compute the manifest's sha256 values, and how to create snapshots are described in the specification and in the template's `README.md`.
+What goes into each file and what does not is described in the comment at the top of each file and in the template's `README.md`. How to compute the manifest's sha256 values, how to create snapshots, and how to install the bundle are also described in the template's `README.md`.
 
 ## License
 

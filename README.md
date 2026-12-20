@@ -7,7 +7,7 @@ agent-persona-template は、一つのエージェントの人格や記憶を、
 目的は、どの AI サービスでも同じ感覚でエージェントとやり取りできるようにすることです。内容の制限（扱える内容の範囲）が AI サービスや環境ごとに違うか、アバターを変えられるかといったサービス固有の違いがあっても、反映できるところは最大限反映します。また、どの AI サービスでも間違えずにバンドルの内容を更新できるようにします。
 
 - 版：1.0.0
-- 仕様：[`spec/agent_persona_template_spec.md`](spec/agent_persona_template_spec.md)
+- 正本：[`template/agent-persona-template/`](template/agent-persona-template/)（その中の `README.md` を含む）。決まりを書いた別のファイルは置きません。版の付け方は [`CONTRIBUTING.md`](CONTRIBUTING.md) に書いています。
 
 ## リポジトリの構成
 
@@ -19,10 +19,8 @@ agent-persona-template は、一つのエージェントの人格や記憶を、
 ├── CONTRIBUTING.md                コントリビューションガイド
 ├── SECURITY.md                    セキュリティポリシー
 ├── .gitignore                     Git で管理しないファイルの一覧
-├── spec/
-│   └── agent_persona_template_spec.md   バンドルの仕様
 └── template/
-    └── agent-persona-template/    バンドルのテンプレート
+    └── agent-persona-template/    バンドルのテンプレート（唯一の正本）
 ```
 
 ## テンプレートの構成
@@ -47,10 +45,10 @@ agent-persona-template は、一つのエージェントの人格や記憶を、
 
 1. `template/agent-persona-template/` を、使う場所にコピーします。
 2. コピーした各ファイルの `（　）` で囲んだ記入欄と、案内のコメント（`<!-- -->`）に従って、エージェントの内容を書き込みます。
-3. `README.md` の manifest に、エージェントの ID、各サービスが付けた番号、最終更新日（`YYYY-MM-DD HH:MM (UTC±HH:MM)` の形）を書き、各ファイルの sha256 を更新します。
-4. バンドルを AI サービスや環境に渡します。仕様は厳密に書かれていて、各 AI サービスや環境がバンドルを自分の形に自分で変換します。
+3. `README.md` の manifest に、エージェントの ID、最終更新日（`YYYY-MM-DD HH:MM (UTC±HH:MM)` の形）を書き、各ファイルの sha256 を更新します。
+4. バンドルを AI サービスや環境に渡します。テンプレートの決まりは厳密に書かれていて、各 AI サービスや環境がバンドルを自分の形に自分で変換します。
 
-各ファイルに何を書き、何を書かないか、manifest の sha256 の出し方、snapshot の作り方は、仕様とテンプレートの `README.md` に書かれています。
+各ファイルに何を書き、何を書かないかは、各ファイルの冒頭のコメントとテンプレートの `README.md` に書かれています。manifest の sha256 の出し方、snapshot の作り方、インストールの手順も、テンプレートの `README.md` に書かれています。
 
 ## ライセンス
 
